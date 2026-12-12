@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J.A.R.V.I.S. Control Center</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    background: #191919;
+    color: #eeeeee;
+    font-family: Arial, sans-serif;
+}
+
+.app {
+    max-width: 650px;
+    margin: auto;
+    padding: 24px 20px 110px;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.subtitle {
+    font-size: 10px;
+    color: #888;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+.status {
+    border: 1px solid #555;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 10px;
+    color: #bbb;
+}
+
+h1 {
+    font-size: 25px;
+    font-weight: 500;
+    margin: 35px 0 8px;
+}
+
+.description {
+    color: #999;
+    font-size: 13px;
+}
+
+.panel {
+    background: #242424;
+    border: 1px solid #383838;
+    border-radius: 18px;
+    padding: 24px;
+    margin: 24px 0;
+    text-align: center;
+}
+
+.wave {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 100px;
+}
+
+.bar {
+    width: 3px;
+    border-radius: 5px;
+    background: #bdbdbd;
+    animation: pulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scaleY(0.45); }
+    to { transform: scaleY(1); }
+}
+
+.model-name {
+    font-size: 17px;
+    margin-top: 15px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+button {
+    color: #eee;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.tile {
+    background: #262626;
+    border: 1px solid #3b3b3b;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: left;
+    min-height: 120px;
+    transition: 0.2s;
+}
+
+.tile:hover {
+    background: #343434;
+    border-color: #777;
+}
+
+.tile:active {
+    transform: scale(0.97);
+}
+
+.icon {
+    display: block;
+    font-size: 28px;
+    color: #bbb;
+    margin-bottom: 15px;
+}
+
+.tile-title {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.tile-description {
+    font-size: 11px;
+    color: #999;
+    margin-top: 7px;
+    line-height: 1.5;
+}
+
+nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 650px;
+    display: flex;
+    justify-content: space-around;
+    background: #202020;
+    border-top: 1px solid #3b3b3b;
+    padding: 14px 5px;
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    color: #999;
+    font-size: 11px;
+    padding: 8px;
+}
+
+nav button.active {
+    color: #fff;
+}
+
+.nav-icon {
+    display: block;
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: appear 0.25s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.option {
+    display: block;
+    width: 100%;
+    background: #292929;
+    border: 1px solid #444;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 12px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.option.selected {
+    background: #383838;
+    border-color: #aaa;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    padding: 17px 0;
+    border-bottom: 1px solid #3b3b3b;
+    font-size: 13px;
+    gap: 12px;
+}
+
+.muted {
+    color: #999;
+}
+
+.notice {
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.7;
+}
+
+input {
+    width: 100%;
+    background: #292929;
+    border: 1px solid #444;
+    border-radius: 12px;
+    color: white;
+    padding: 15px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+    <div>
+        <div class="logo">J.A.R.V.I.S.</div>
+        <div class="subtitle">PERSONAL CONTROL CENTER</div>
+    </div>
+    <div class="status">DEMO MODE</div>
+</header>
+
+<section id="home" class="page active">
+
+    <h1>Добро пожаловать, сэр.</h1>
+    <div class="description">Панель управления ассистентом</div>
+
+    <div class="panel">
+        <div class="wave" id="wave"></div>
+        <div class="model-name" id="currentModel">Qwen2.5 7B</div>
+        <p class="description">Выбранная модель</p>
+    </div>
+
+    <div class="grid">
+
+        <button class="tile" onclick="showPage('chat')">
+            <span class="icon">▤</span>
+            <div class="tile-title">ИИ-чат</div>
+            <div class="tile-description">Общение с ассистентом</div>
+        </button>
+
+        <button class="tile" onclick="showPage('models')">
+            <span class="icon">◈</span>
+            <div class="tile-title">Нейросети</div>
+            <div class="tile-description">Управление моделями</div>
+        </button>
+
+        <button class="tile" onclick="openModule('Голос')">
+            <span class="icon">♩</span>
+            <div class="tile-title">Голос</div>
+            <div class="tile-description">Голосовой помощник</div>
+        </button>
+
+        <button class="tile" onclick="openModule('Интернет')">
+            <span class="icon">◎</span>
+            <div class="tile-title">Интернет</div>
+            <div class="tile-description">Поиск информации</div>
+        </button>
+
+        <button class="tile" onclick="openModule('Файлы')">
+            <span class="icon">▱</span>
+            <div class="tile-title">Файлы</div>
+            <div class="tile-description">Работа с документами</div>
+        </button>
+
+        <button class="tile" onclick="openModule('Задачи')">
+            <span class="icon">☷</span>
+            <div class="tile-title">Задачи</div>
+            <div class="tile-description">Личный планировщик</div>
+        </button>
+
+        <button class="tile" onclick="showPage('system')">
+            <span class="icon">▥</span>
+            <div class="tile-title">Система</div>
+            <div class="tile-description">Мониторинг состояния</div>
+        </button>
+
+        <button class="tile" onclick="openModule('Память')">
+            <span class="icon">▧</span>
+            <div class="tile-title">Память</div>
+            <div class="tile-description">История диалогов</div>
+        </button>
+
+    </div>
+</section>
+
+<section id="models" class="page">
+    <h1>Нейросети</h1>
+    <p class="description">Выберите модель, сэр.</p>
+
+    <button id="qwenButton" class="option selected"
+        onclick="selectModel('Qwen2.5 7B')">
+        Qwen2.5 7B
+        <div class="tile-description">Основная модель</div>
+    </button>
+
+    <button id="deepseekButton" class="option"
+        onclick="selectModel('DeepSeek-R1 7B')">
+        DeepSeek-R1 7B
+        <div class="tile-description">Дополнительная модель</div>
+    </button>
+
+    <p class="notice">
+        Пока выбор модели изменяется только в интерфейсе.
+        Подключение к Telegram-боту будет добавлено позже.
+    </p>
+
+    <button class="option" onclick="showPage('home')">
+        ← Назад
+    </button>
+</section>
+
+<section id="chat" class="page">
+    <h1>ИИ-чат</h1>
+
+    <div class="panel">
+        <p>Чем могу помочь, сэр?</p>
+        <p class="description">J.A.R.V.I.S. Assistant</p>
+    </div>
+
+    <input placeholder="Введите сообщение..." disabled>
+
+    <p class="notice">
+        Чат станет доступен после подключения серверной части.
+    </p>
+</section>
+
+<section id="system" class="page">
+    <h1>Система</h1>
+
+    <div class="info">
+        <span>Версия интерфейса</span>
+        <span>1.0</span>
+    </div>
+
+    <div class="info">
+        <span>Telegram</span>
+        <span class="muted">Не подключён</span>
+    </div>
+
+    <div class="info">
+        <span>Ollama</span>
+        <span class="muted">Не проверена</span>
+    </div>
+
+    <div class="info">
+        <span>Выбранная модель</span>
+        <span id="systemModel">Qwen2.5 7B</span>
+    </div>
+
+    <div class="info">
+        <span>Режим</span>
+        <span>DEMO</span>
+    </div>
+</section>
+
+<section id="settings" class="page">
+    <h1>Настройки</h1>
+
+    <div class="info">
+        <span>Оформление</span>
+        <span>Graphite Dark</span>
+    </div>
+
+    <div class="info">
+        <span>Язык</span>
+        <span>Русский</span>
+    </div>
+
+    <button class="option" onclick="showPage('models')">
+        Выбрать нейросеть
+    </button>
+</section>
+
+<section id="module" class="page">
+    <h1 id="moduleTitle"></h1>
+
+    <div class="panel">
+        <p>Модуль в разработке</p>
+        <p class="notice">
+            Функция пока не подключена.
+        </p>
+    </div>
+
+    <button class="option" onclick="showPage('home')">
+        ← Назад
+    </button>
+</section>
+
+</div>
+
+<nav>
+    <button id="nav-home" class="active" onclick="showPage('home')">
+        <span class="nav-icon">⌂</span>
+        Главная
+    </button>
+
+    <button id="nav-chat" onclick="showPage('chat')">
+        <span class="nav-icon">▤</span>
+        Чат
+    </button>
+
+    <button id="nav-system" onclick="showPage('system')">
+        <span class="nav-icon">▥</span>
+        Система
+    </button>
+
+    <button id="nav-settings" onclick="showPage('settings')">
+        <span class="nav-icon">⚙</span>
+        Настройки
+    </button>
+</nav>
+
+<script>
+
+const tg = window.Telegram?.WebApp;
+
+if (tg) {
+    tg.ready();
+    tg.expand();
+}
+
+const wave = document.getElementById("wave");
+
+for (let i = 0; i < 43; i++) {
+    const bar = document.createElement("div");
+    bar.className = "bar";
+
+    const height = 6 +
+        75 * Math.abs(Math.sin(i * 1.6)) *
+        Math.exp(-Math.pow((i - 21) / 14, 2));
+
+    bar.style.height = height + "px";
+    bar.style.animationDelay = (i * 0.045) + "s";
+
+    wave.appendChild(bar);
+}
+
+function showPage(id) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    const navButton = document.getElementById("nav-" + id);
+
+    if (navButton) {
+        navButton.classList.add("active");
+    }
+
+    window.scrollTo(0, 0);
+}
+
+function selectModel(model) {
+    document.getElementById("currentModel").textContent = model;
+    document.getElementById("systemModel").textContent = model;
+
+    document.getElementById("qwenButton").classList.toggle(
+        "selected", model === "Qwen2.5 7B"
+    );
+
+    document.getElementById("deepseekButton").classList.toggle(
+        "selected", model === "DeepSeek-R1 7B"
+    );
+}
+
+function openModule(name) {
+    document.getElementById("moduleTitle").textContent = name;
+    showPage("module");
+}
+
+</script>
+
+</body>
+</html>
