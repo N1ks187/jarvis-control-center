@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>J.A.R.V.I.S. Control Center</title>
-
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
@@ -16,14 +15,14 @@
 body {
     margin: 0;
     background: #191919;
-    color: #eeeeee;
+    color: #ededed;
     font-family: Arial, sans-serif;
 }
 
 .app {
     max-width: 650px;
     margin: auto;
-    padding: 24px 20px 110px;
+    padding: 18px 16px 100px;
 }
 
 header {
@@ -33,43 +32,47 @@ header {
 }
 
 .logo {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: bold;
-    letter-spacing: 5px;
+    letter-spacing: 4px;
 }
 
 .subtitle {
-    font-size: 10px;
     color: #888;
+    font-size: 9px;
     letter-spacing: 2px;
-    margin-top: 8px;
+    margin-top: 6px;
 }
 
 .status {
+    font-size: 10px;
     border: 1px solid #555;
     border-radius: 20px;
-    padding: 7px 12px;
-    font-size: 10px;
-    color: #bbb;
+    padding: 7px 10px;
+    color: #aaa;
 }
 
 h1 {
-    font-size: 25px;
+    font-size: 22px;
     font-weight: 500;
-    margin: 35px 0 8px;
+    margin: 24px 0 7px;
 }
 
-.description {
+.muted {
     color: #999;
-    font-size: 13px;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
 .panel {
     background: #242424;
-    border: 1px solid #383838;
-    border-radius: 18px;
-    padding: 24px;
-    margin: 24px 0;
+    border: 1px solid #393939;
+    border-radius: 16px;
+    padding: 16px;
+    margin: 16px 0;
+}
+
+.center {
     text-align: center;
 }
 
@@ -77,75 +80,80 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-    height: 100px;
+    gap: 3px;
+    height: 75px;
 }
 
 .bar {
     width: 3px;
-    border-radius: 5px;
+    border-radius: 4px;
     background: #bdbdbd;
-    animation: pulse 1.5s ease-in-out infinite alternate;
+    animation: pulse 1.4s infinite alternate ease-in-out;
 }
 
 @keyframes pulse {
-    from { transform: scaleY(0.45); }
+    from { transform: scaleY(.4); }
     to { transform: scaleY(1); }
-}
-
-.model-name {
-    font-size: 17px;
-    margin-top: 15px;
 }
 
 .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 9px;
 }
 
 button {
+    font: inherit;
     color: #eee;
-    font-family: inherit;
     cursor: pointer;
 }
 
 .tile {
-    background: #262626;
-    border: 1px solid #3b3b3b;
-    border-radius: 14px;
-    padding: 18px;
+    background: #252525;
+    border: 1px solid #393939;
+    border-radius: 13px;
+    padding: 13px;
+    min-height: 95px;
     text-align: left;
-    min-height: 120px;
-    transition: 0.2s;
-}
-
-.tile:hover {
-    background: #343434;
-    border-color: #777;
 }
 
 .tile:active {
-    transform: scale(0.97);
+    background: #383838;
+    transform: scale(.98);
 }
 
-.icon {
+.tile svg {
     display: block;
-    font-size: 28px;
-    color: #bbb;
-    margin-bottom: 15px;
+    margin-bottom: 9px;
 }
 
-.tile-title {
-    font-size: 15px;
-    font-weight: bold;
+.tile strong {
+    font-size: 13px;
 }
 
-.tile-description {
-    font-size: 11px;
+.tile small {
+    display: block;
     color: #999;
-    margin-top: 7px;
-    line-height: 1.5;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+svg {
+    width: 23px;
+    height: 23px;
+    stroke: #bdbdbd;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
 }
 
 nav {
@@ -155,91 +163,122 @@ nav {
     transform: translateX(-50%);
     width: 100%;
     max-width: 650px;
+    background: #202020;
+    border-top: 1px solid #393939;
     display: flex;
     justify-content: space-around;
-    background: #202020;
-    border-top: 1px solid #3b3b3b;
-    padding: 14px 5px;
-    padding-bottom: max(14px, env(safe-area-inset-bottom));
+    padding: 9px 3px;
+    padding-bottom: max(9px, env(safe-area-inset-bottom));
 }
 
 nav button {
     background: transparent;
     border: none;
     color: #999;
-    font-size: 11px;
-    padding: 8px;
+    font-size: 10px;
+    padding: 6px 12px;
+    border-radius: 9px;
 }
 
 nav button.active {
-    color: #fff;
+    background: #303030;
+    color: white;
 }
 
-.nav-icon {
+nav svg {
     display: block;
-    font-size: 23px;
-    margin-bottom: 7px;
-}
-
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-    animation: appear 0.25s ease;
-}
-
-@keyframes appear {
-    from { opacity: 0; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
+    margin: 0 auto 5px;
 }
 
 .option {
-    display: block;
     width: 100%;
+    display: block;
+    padding: 15px;
+    margin: 9px 0;
     background: #292929;
     border: 1px solid #444;
-    border-radius: 12px;
-    padding: 18px;
-    margin-top: 12px;
+    border-radius: 11px;
     text-align: left;
-    font-size: 14px;
 }
 
 .option.selected {
-    background: #383838;
-    border-color: #aaa;
+    border-color: #bbb;
+    background: #353535;
 }
 
 .info {
     display: flex;
     justify-content: space-between;
-    padding: 17px 0;
-    border-bottom: 1px solid #3b3b3b;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #383838;
+    font-size: 12px;
+    gap: 10px;
+}
+
+.track {
+    height: 6px;
+    border-radius: 6px;
+    background: #393939;
+    margin: 12px 0;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 0%;
+    background: #bbb;
+    transition: width .4s;
+}
+
+.messages {
+    min-height: 180px;
+    max-height: 50vh;
+    overflow-y: auto;
+}
+
+.message {
+    background: #303030;
+    padding: 13px;
+    border-radius: 12px;
+    margin: 8px 0;
     font-size: 13px;
-    gap: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
-.muted {
-    color: #999;
+.composer {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
 }
 
-.notice {
-    font-size: 13px;
-    color: #aaa;
-    line-height: 1.7;
-}
-
-input {
-    width: 100%;
+textarea {
+    flex: 1;
+    min-width: 0;
+    resize: vertical;
+    min-height: 46px;
     background: #292929;
     border: 1px solid #444;
-    border-radius: 12px;
-    color: white;
-    padding: 15px;
-    margin-top: 15px;
-    font-size: 14px;
+    border-radius: 11px;
+    color: #eee;
+    padding: 12px;
+    font: inherit;
+    font-size: 13px;
+}
+
+.send {
+    background: #d0d0d0;
+    color: #191919;
+    border: none;
+    border-radius: 11px;
+    padding: 12px;
+}
+
+button:disabled, textarea:disabled {
+    opacity: .45;
+    cursor: default;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -260,92 +299,67 @@ input {
         <div class="logo">J.A.R.V.I.S.</div>
         <div class="subtitle">PERSONAL CONTROL CENTER</div>
     </div>
-    <div class="status">DEMO MODE</div>
+    <div class="status" id="statusBadge">OFFLINE</div>
 </header>
 
-<section id="home" class="page active">
-
+<section class="page active" id="home">
     <h1>Добро пожаловать, сэр.</h1>
-    <div class="description">Панель управления ассистентом</div>
+    <div class="muted">Панель управления ассистентом</div>
 
-    <div class="panel">
+    <div class="panel center">
         <div class="wave" id="wave"></div>
-        <div class="model-name" id="currentModel">Qwen2.5 7B</div>
-        <p class="description">Выбранная модель</p>
+        <div id="currentModel">Qwen2.5 7B</div>
+        <p class="muted">Выбранная модель</p>
     </div>
 
-    <div class="grid">
-
-        <button class="tile" onclick="showPage('chat')">
-            <span class="icon">▤</span>
-            <div class="tile-title">ИИ-чат</div>
-            <div class="tile-description">Общение с ассистентом</div>
-        </button>
-
-        <button class="tile" onclick="showPage('models')">
-            <span class="icon">◈</span>
-            <div class="tile-title">Нейросети</div>
-            <div class="tile-description">Управление моделями</div>
-        </button>
-
-        <button class="tile" onclick="openModule('Голос')">
-            <span class="icon">♩</span>
-            <div class="tile-title">Голос</div>
-            <div class="tile-description">Голосовой помощник</div>
-        </button>
-
-        <button class="tile" onclick="openModule('Интернет')">
-            <span class="icon">◎</span>
-            <div class="tile-title">Интернет</div>
-            <div class="tile-description">Поиск информации</div>
-        </button>
-
-        <button class="tile" onclick="openModule('Файлы')">
-            <span class="icon">▱</span>
-            <div class="tile-title">Файлы</div>
-            <div class="tile-description">Работа с документами</div>
-        </button>
-
-        <button class="tile" onclick="openModule('Задачи')">
-            <span class="icon">☷</span>
-            <div class="tile-title">Задачи</div>
-            <div class="tile-description">Личный планировщик</div>
-        </button>
-
-        <button class="tile" onclick="showPage('system')">
-            <span class="icon">▥</span>
-            <div class="tile-title">Система</div>
-            <div class="tile-description">Мониторинг состояния</div>
-        </button>
-
-        <button class="tile" onclick="openModule('Память')">
-            <span class="icon">▧</span>
-            <div class="tile-title">Память</div>
-            <div class="tile-description">История диалогов</div>
-        </button>
-
-    </div>
+    <div class="grid" id="tiles"></div>
 </section>
 
-<section id="models" class="page">
+<section class="page" id="chat">
+    <h1>ИИ-чат</h1>
+    <div class="muted" id="chatModel">Qwen2.5 7B</div>
+
+    <div class="panel messages" id="messages">
+        <div class="message">
+            Чем могу помочь, сэр?
+        </div>
+    </div>
+
+    <div class="composer">
+        <textarea id="messageInput"
+            maxlength="4000"
+            placeholder="Введите сообщение..."
+            disabled></textarea>
+
+        <button class="send" id="sendButton"
+            onclick="sendMessage()" disabled>
+            ↑
+        </button>
+    </div>
+
+    <p class="muted" id="chatNotice">
+        Ожидание подключения к API.
+    </p>
+</section>
+
+<section class="page" id="models">
     <h1>Нейросети</h1>
-    <p class="description">Выберите модель, сэр.</p>
+    <p class="muted">Выберите модель, сэр.</p>
 
-    <button id="qwenButton" class="option selected"
-        onclick="selectModel('Qwen2.5 7B')">
+    <button class="option selected" id="qwen"
+        onclick="selectModel('qwen2.5:7b')">
         Qwen2.5 7B
-        <div class="tile-description">Основная модель</div>
+        <p class="muted">Основная модель</p>
     </button>
 
-    <button id="deepseekButton" class="option"
-        onclick="selectModel('DeepSeek-R1 7B')">
+    <button class="option" id="deepseek"
+        onclick="selectModel('deepseek-r1:7b')">
         DeepSeek-R1 7B
-        <div class="tile-description">Дополнительная модель</div>
+        <p class="muted">Дополнительная модель</p>
     </button>
 
-    <p class="notice">
-        Пока выбор модели изменяется только в интерфейсе.
-        Подключение к Telegram-боту будет добавлено позже.
+    <p class="muted">
+        Выбор модели относится к чату мини-приложения.
     </p>
 
     <button class="option" onclick="showPage('home')">
@@ -353,55 +367,54 @@ input {
     </button>
 </section>
 
-<section id="chat" class="page">
-    <h1>ИИ-чат</h1>
-
-    <div class="panel">
-        <p>Чем могу помочь, сэр?</p>
-        <p class="description">J.A.R.V.I.S. Assistant</p>
-    </div>
-
-    <input placeholder="Введите сообщение..." disabled>
-
-    <p class="notice">
-        Чат станет доступен после подключения серверной части.
-    </p>
-</section>
-
-<section id="system" class="page">
+<section class="page" id="system">
     <h1>Система</h1>
 
-    <div class="info">
-        <span>Версия интерфейса</span>
-        <span>1.0</span>
+    <div class="panel">
+        <div class="info">
+            <span>Процессор</span>
+            <span id="cpuValue">—</span>
+        </div>
+
+        <div class="track">
+            <div class="fill" id="cpuBar"></div>
+        </div>
+
+        <div class="info">
+            <span>Оперативная память</span>
+            <span id="ramValue">—</span>
+        </div>
+
+        <div class="track">
+            <div class="fill" id="ramBar"></div>
+        </div>
     </div>
 
     <div class="info">
-        <span>Telegram</span>
-        <span class="muted">Не подключён</span>
+        <span>API</span>
+        <span id="apiStatus">Не подключён</span>
     </div>
 
     <div class="info">
         <span>Ollama</span>
-        <span class="muted">Не проверена</span>
+        <span id="ollamaStatus">Не проверена</span>
     </div>
 
     <div class="info">
-        <span>Выбранная модель</span>
-        <span id="systemModel">Qwen2.5 7B</span>
+        <span>Версия интерфейса</span>
+        <span>1.1</span>
     </div>
 
-    <div class="info">
-        <span>Режим</span>
-        <span>DEMO</span>
-    </div>
+    <button class="option" onclick="checkStatus()">
+        Обновить показатели
+    </button>
 </section>
 
-<section id="settings" class="page">
+<section class="page" id="settings">
     <h1>Настройки</h1>
 
     <div class="info">
-        <span>Оформление</span>
+        <span>Тема</span>
         <span>Graphite Dark</span>
     </div>
 
@@ -410,19 +423,26 @@ input {
         <span>Русский</span>
     </div>
 
+    <div class="info">
+        <span>Версия</span>
+        <span>1.1</span>
+    </div>
+
     <button class="option" onclick="showPage('models')">
         Выбрать нейросеть
     </button>
+
+    <button class="option" onclick="clearChat()">
+        Очистить экран чата
+    </button>
 </section>
 
-<section id="module" class="page">
+<section class="page" id="module">
     <h1 id="moduleTitle"></h1>
 
-    <div class="panel">
+    <div class="panel center">
         <p>Модуль в разработке</p>
-        <p class="notice">
-            Функция пока не подключена.
-        </p>
+        <p class="muted">Функция пока не подключена.</p>
     </div>
 
     <button class="option" onclick="showPage('home')">
@@ -432,27 +452,7 @@ input {
 
 </div>
 
-<nav>
-    <button id="nav-home" class="active" onclick="showPage('home')">
-        <span class="nav-icon">⌂</span>
-        Главная
-    </button>
-
-    <button id="nav-chat" onclick="showPage('chat')">
-        <span class="nav-icon">▤</span>
-        Чат
-    </button>
-
-    <button id="nav-system" onclick="showPage('system')">
-        <span class="nav-icon">▥</span>
-        Система
-    </button>
-
-    <button id="nav-settings" onclick="showPage('settings')">
-        <span class="nav-icon">⚙</span>
-        Настройки
-    </button>
-</nav>
+<nav id="navigation"></nav>
 
 <script>
 
@@ -463,53 +463,117 @@ if (tg) {
     tg.expand();
 }
 
-const wave = document.getElementById("wave");
+// HTTPS-адрес API добавим после проверки защиты.
+const API_URL = "";
+
+let model = "qwen2.5:7b";
+let connected = false;
+let busy = false;
+
+const modelNames = {
+    "qwen2.5:7b": "Qwen2.5 7B",
+    "deepseek-r1:7b": "DeepSeek-R1 7B"
+};
+
+const icons = {
+    home: '<path d="M3 10L12 3l9 7v11H3z"/><path d="M9 21v-7h6v7"/>',
+    chat: '<path d="M21 11a9 9 0 01-9 9H3l2-5a9 9 0 1116-4z"/>',
+    brain: '<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>',
+    mic: '<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2M12 19v3m-4 0h8"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+    folder: '<path d="M3 6h7l2 3h9v12H3z"/>',
+    tasks: '<path d="M9 5h12M9 12h12M9 19h12M3 5l1 1 2-3M3 12l1 1 2-3M3 19l1 1 2-3"/>',
+    system: '<rect x="3" y="3" width="18" height="14" rx="2"/><path d="M12 17v4M7 21h10M5 10h4l2-4 3 8 2-4h3"/>',
+    memory: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0016 0V5M4 12a8 3 0 0016 0"/>',
+    settings: '<circle cx="12" cy="12" r="4"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8l3 3M5 19l3-3m8-8l3-3"/>'
+};
+
+function icon(name) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">'
+        + icons[name] + '</svg>';
+}
+
+const tiles = [
+    ["chat", "ИИ-чат", "Общение с ассистентом", "chat"],
+    ["brain", "Нейросети", "Выбор модели", "models"],
+    ["mic", "Голос", "Голосовой помощник", ""],
+    ["globe", "Интернет", "Поиск информации", ""],
+    ["folder", "Файлы", "Работа с документами", ""],
+    ["tasks", "Задачи", "Личный планировщик", ""],
+    ["system", "Система", "Мониторинг ПК", "system"],
+    ["memory", "Память", "История диалогов", ""]
+];
+
+tiles.forEach(item => {
+    const button = document.createElement("button");
+    button.className = "tile";
+
+    button.innerHTML = icon(item[0])
+        + "<strong>" + item[1] + "</strong>"
+        + "<small>" + item[2] + "</small>";
+
+    button.onclick = () => {
+        if (item[3]) {
+            showPage(item[3]);
+        } else {
+            openModule(item[1]);
+        }
+    };
+
+    document.getElementById("tiles").appendChild(button);
+});
+
+const navItems = [
+    ["home", "Главная"],
+    ["chat", "Чат"],
+    ["system", "Система"],
+    ["settings", "Настройки"]
+];
+
+navItems.forEach(item => {
+    const button = document.createElement("button");
+    button.id = "nav-" + item[0];
+    button.innerHTML = icon(item[0]) + item[1];
+    button.onclick = () => showPage(item[0]);
+
+    document.getElementById("navigation").appendChild(button);
+});
+
+document.getElementById("nav-home").classList.add("active");
 
 for (let i = 0; i < 43; i++) {
     const bar = document.createElement("div");
     bar.className = "bar";
 
-    const height = 6 +
-        75 * Math.abs(Math.sin(i * 1.6)) *
-        Math.exp(-Math.pow((i - 21) / 14, 2));
+    bar.style.height = (
+        5 + 65 * Math.abs(Math.sin(i * 1.6))
+        * Math.exp(-Math.pow((i - 21) / 14, 2))
+    ) + "px";
 
-    bar.style.height = height + "px";
-    bar.style.animationDelay = (i * 0.045) + "s";
+    bar.style.animationDelay = i * .045 + "s";
 
-    wave.appendChild(bar);
+    document.getElementById("wave").appendChild(bar);
 }
 
 function showPage(id) {
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
     });
 
     document.getElementById(id).classList.add("active");
 
-    document.querySelectorAll("nav button").forEach(button => {
-        button.classList.remove("active");
+    document.querySelectorAll("nav button").forEach(b => {
+        b.classList.remove("active");
     });
 
-    const navButton = document.getElementById("nav-" + id);
-
-    if (navButton) {
-        navButton.classList.add("active");
-    }
+    document.getElementById("nav-" + id)
+        ?.classList.add("active");
 
     window.scrollTo(0, 0);
-}
 
-function selectModel(model) {
-    document.getElementById("currentModel").textContent = model;
-    document.getElementById("systemModel").textContent = model;
-
-    document.getElementById("qwenButton").classList.toggle(
-        "selected", model === "Qwen2.5 7B"
-    );
-
-    document.getElementById("deepseekButton").classList.toggle(
-        "selected", model === "DeepSeek-R1 7B"
-    );
+    if (id === "system") {
+        checkStatus();
+    }
 }
 
 function openModule(name) {
@@ -517,7 +581,166 @@ function openModule(name) {
     showPage("module");
 }
 
-</script>
+function selectModel(value) {
+    if (!modelNames[value]) return;
 
+    model = value;
+
+    document.getElementById("currentModel").textContent =
+        modelNames[model];
+
+    document.getElementById("chatModel").textContent =
+        modelNames[model];
+
+    document.getElementById("qwen").classList.toggle(
+        "selected", model === "qwen2.5:7b"
+    );
+
+    document.getElementById("deepseek").classList.toggle(
+        "selected", model === "deepseek-r1:7b"
+    );
+}
+
+async function api(path, body) {
+    if (!API_URL || !tg?.initData) {
+        throw new Error("API не подключён");
+    }
+
+    const response = await fetch(API_URL + path, {
+        method: body ? "POST" : "GET",
+        headers: {
+            "Content-Type": "application/json",
+            "X-Telegram-Init-Data": tg.initData
+        },
+        body: body ? JSON.stringify(body) : undefined,
+        cache: "no-store"
+    });
+
+    if (!response.ok) {
+        throw new Error("Ошибка API: " + response.status);
+    }
+
+    return await response.json();
+}
+
+function updateControls() {
+    document.getElementById("messageInput").disabled =
+        !connected || busy;
+
+    document.getElementById("sendButton").disabled =
+        !connected || busy;
+}
+
+async function checkStatus() {
+    try {
+        const data = await api("/api/status");
+
+        connected = data.ollama === "online";
+
+        document.getElementById("statusBadge").textContent =
+            connected ? "ONLINE" : "OFFLINE";
+
+        document.getElementById("apiStatus").textContent =
+            "ONLINE";
+
+        document.getElementById("ollamaStatus").textContent =
+            data.ollama.toUpperCase();
+
+        document.getElementById("cpuValue").textContent =
+            data.cpu + "%";
+
+        document.getElementById("ramValue").textContent =
+            data.ram_used + " / " + data.ram_total + " ГБ";
+
+        document.getElementById("cpuBar").style.width =
+            Math.max(0, Math.min(100, data.cpu)) + "%";
+
+        document.getElementById("ramBar").style.width =
+            Math.max(0, Math.min(100, data.ram_percent)) + "%";
+
+        document.getElementById("chatNotice").textContent =
+            connected ? "Система готова" : "Ollama недоступна";
+
+    } catch {
+        connected = false;
+
+        document.getElementById("statusBadge").textContent =
+            "OFFLINE";
+
+        document.getElementById("apiStatus").textContent =
+            "Не подключён";
+
+        document.getElementById("ollamaStatus").textContent =
+            "Не проверена";
+
+        document.getElementById("cpuValue").textContent = "—";
+        document.getElementById("ramValue").textContent = "—";
+        document.getElementById("cpuBar").style.width = "0%";
+        document.getElementById("ramBar").style.width = "0%";
+
+        document.getElementById("chatNotice").textContent =
+            "Ожидание подключения к API.";
+    }
+
+    updateControls();
+}
+
+function addMessage(text) {
+    const message = document.createElement("div");
+    message.className = "message";
+    message.textContent = text;
+
+    const messages = document.getElementById("messages");
+    messages.appendChild(message);
+    messages.scrollTop = messages.scrollHeight;
+
+    return message;
+}
+
+async function sendMessage() {
+    if (!connected || busy) return;
+
+    const input = document.getElementById("messageInput");
+    const text = input.value.trim();
+
+    if (!text || text.length > 4000) return;
+
+    busy = true;
+    updateControls();
+
+    addMessage("Вы: " + text);
+    input.value = "";
+
+    const waiting = addMessage("J.A.R.V.I.S. формирует ответ...");
+
+    try {
+        const data = await api("/api/chat", {
+            message: text,
+            model: model
+        });
+
+        waiting.textContent = data.answer
+            + "\n\n" + data.model
+            + " | " + data.time + " сек.";
+
+    } catch {
+        waiting.textContent =
+            "Не удалось получить ответ, сэр.";
+    } finally {
+        busy = false;
+        updateControls();
+    }
+}
+
+function clearChat() {
+    if (busy) return;
+
+    document.getElementById("messages").replaceChildren();
+    addMessage("Чем могу помочь, сэр?");
+}
+
+checkStatus();
+
+</script>
 </body>
 </html>
